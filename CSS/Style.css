@@ -1,0 +1,187 @@
+/* --- Estilos Generales --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+#app-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 800px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+/* --- Formulario --- */
+#budget-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.client-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.client-info label {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+}
+
+/* --- Tabla de Productos --- */
+#product-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#product-table th,
+#product-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#product-table th {
+    background-color: #f8f9fa;
+    font-weight: bold;
+}
+
+#product-table input,
+#product-table select {
+    width: 100%;
+    padding: 8px;
+}
+
+input.line-total {
+    background-color: #e9ecef;
+    font-weight: bold;
+    border: none;
+}
+
+/* --- Contenedor de Acciones y Resultados --- */
+.actions-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#calculate-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+#calculate-btn:hover {
+    background-color: #0056b3;
+}
+
+#print-btn,
+#pdf-btn {
+    background-color: #6c757d;
+    color: white;
+}
+
+#print-btn:hover,
+#pdf-btn:hover {
+    background-color: #5a6268;
+}
+
+#results-container {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.financing-details,
+.total-summary {
+    width: 48%;
+}
+
+.total-summary {
+    text-align: right;
+}
+
+#results-container p {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+#results-container strong {
+    font-size: 18px;
+    color: #000;
+}
+
+/* --- Estilos para Impresión --- */
+@media print {
+    body {
+        background-color: #fff;
+        padding: 0;
+    }
+
+    #app-container {
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    h1,
+    .actions-container {
+        display: none;
+    }
+
+    #results-container {
+        page-break-before: auto;
+        /* Evita saltos de página innecesarios */
+    }
+}
